@@ -23,11 +23,33 @@ Each release ships with a `SHA256SUMS.txt` so you can verify the download.
 
 ## Updates
 
-The installed app does not update itself and does not check for updates.
-Its Start Here tab has a "Download new versions" link to this page:
+From version 1.5.0, use **Update → Update now** in the app's top menu. One
+click: the app checks this page's latest release, and if it is newer a
+separate updater downloads only the files that changed, checks every file's
+SHA-256, waits for the app to close, swaps the files in (keeping a backup of
+the old ones) and starts the app again. Each release ships its
+`update-manifest-windows.json` and a small archive of just the changed files.
+
+You can still download the new installer from
 https://github.com/arpeggi5150/Homebrew-Catalog-Releases/releases
-When a new version appears here, download the new installer and run it
-over the old install. Your catalog carries over.
+and run it over the old install. Either way your catalog carries over.
+
+## Silent install
+
+For an install with no windows or questions, run the installer from a
+command prompt:
+
+    HomebrewCatalog-<version>-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+
+Add `/TASKS="desktopicon"` for a desktop shortcut. A silent install does not
+start the app.
+
+## Mac and web
+
+A macOS build (`HomebrewCatalog-<version>-macOS.zip`, holding
+"Homebrew Search Catalog.app") is attached to releases built on the Mac. The
+app also has a read-only web view of your catalog: **View → Open web view**
+opens it in your browser on this computer only.
 
 The public app does not include Notion syncing; that needs a private
 setup. Your catalog stays on your own computer.
